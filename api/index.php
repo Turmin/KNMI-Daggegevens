@@ -81,7 +81,6 @@ $supportedStations = KnmiStationCatalog::all();
         }
 
         h1 {
-            max-width: 760px;
             margin: 0;
             font-size: clamp(2rem, 6vw, 3rem);
             line-height: 1.08;
@@ -89,7 +88,6 @@ $supportedStations = KnmiStationCatalog::all();
         }
 
         .intro {
-            max-width: 760px;
             margin: 0;
             color: var(--muted);
             font-size: 1.05rem;
