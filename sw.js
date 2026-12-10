@@ -1,5 +1,5 @@
 // sw.js - Service Worker for KNMI Weather App
-const CACHE_NAME = 'knmi-weather-v1.1.5';
+const CACHE_NAME = 'knmi-weather-v1.1.6';
 const APP_SHELL_URL = new URL('./', self.location.href).href;
 const urlsToCache = [
     './',

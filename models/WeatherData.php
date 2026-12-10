@@ -122,7 +122,7 @@ class WeatherData {
             $result = $stmt->fetch();
             
             if ($result) {
-                return $this->formatWeatherData($result);
+                return $this->formatWeatherData(self::blankToNull($result));
             }
             
             return null;
@@ -179,7 +179,9 @@ class WeatherData {
             
             $results = $stmt->fetchAll();
             
-            return array_map([$this, 'formatChartData'], $results);
+            return array_map(function ($row) {
+                return $this->formatChartData(self::blankToNull($row));
+            }, $results);
         } catch(PDOException $e) {
             error_log("Query error: " . $e->getMessage());
             throw new Exception("Error retrieving period data");
@@ -203,17 +205,31 @@ class WeatherData {
                 SUM(CASE WHEN rh > 0 THEN 1 ELSE 0 END) as rain_days,
                 SUM(CASE WHEN tx >= 200 THEN 1 ELSE 0 END) as summer_days,
                 SUM(CASE WHEN tn < 0 THEN 1 ELSE 0 END) as frost_days
-            FROM {$this->table}
-            WHERE stn = :station 
-                AND YEAR(yyyymmdd) = :year 
-                AND MONTH(yyyymmdd) = :month
+            FROM (
+                -- The columns are VARCHAR: MIN/MAX on them compare text ('95' > '120')
+                -- and AVG counts empty strings as 0, so compare numbers instead.
+                SELECT
+                    CAST(NULLIF(TRIM(tg), '') AS SIGNED) AS tg,
+                    CAST(NULLIF(TRIM(tn), '') AS SIGNED) AS tn,
+                    CAST(NULLIF(TRIM(tx), '') AS SIGNED) AS tx,
+                    CAST(NULLIF(TRIM(rh), '') AS SIGNED) AS rh,
+                    CAST(NULLIF(TRIM(sq), '') AS SIGNED) AS sq,
+                    CAST(NULLIF(TRIM(fg), '') AS SIGNED) AS fg,
+                    CAST(NULLIF(TRIM(pg), '') AS SIGNED) AS pg
+                FROM {$this->table}
+                WHERE stn = :station
+                    AND yyyymmdd >= :month_start
+                    AND yyyymmdd < :month_end
+            ) AS month_rows
         ";
         
         try {
             $stmt = $this->conn->prepare($query);
+            $monthStart = sprintf('%04d-%02d-01', (int)$year, (int)$month);
+            $monthEnd = date('Y-m-d', strtotime($monthStart . ' +1 month'));
             $stmt->bindParam(':station', $station, PDO::PARAM_INT);
-            $stmt->bindParam(':year', $year, PDO::PARAM_INT);
-            $stmt->bindParam(':month', $month, PDO::PARAM_INT);
+            $stmt->bindParam(':month_start', $monthStart, PDO::PARAM_STR);
+            $stmt->bindParam(':month_end', $monthEnd, PDO::PARAM_STR);
             $stmt->execute();
             
             $result = $stmt->fetch();
@@ -370,6 +386,19 @@ class WeatherData {
         ];
     }
     
+    /**
+     * The import stored missing KNMI values as empty strings. PHP 8 refuses
+     * arithmetic on '' (TypeError), so treat them as missing (null).
+     */
+    public static function blankToNull(array $row): array {
+        foreach ($row as $key => $value) {
+            if (is_string($value) && trim($value) === '') {
+                $row[$key] = null;
+            }
+        }
+        return $row;
+    }
+
     // Conversion methods
     private function convertTemperature($value) {
         return $value !== null ? round($value * 0.1, 1) : null;
@@ -409,15 +438,18 @@ class WeatherData {
     }
     
     private function getWindDirectionText($degrees) {
-        if ($degrees == 0) return 'Windstil';
-        if ($degrees == 990) return 'Veranderlijk';
+        // A missing value must not read as "calm": null == 0 is true in PHP.
+        if ($degrees === null || $degrees === '' || !is_numeric($degrees)) return null;
+        $degrees = (int)$degrees;
+        if ($degrees === 0) return 'Windstil';
+        if ($degrees === 990) return 'Veranderlijk';
         
         $directions = [
             'N', 'NNO', 'NO', 'ONO', 'O', 'OZO', 'ZO', 'ZZO',
             'Z', 'ZZW', 'ZW', 'WZW', 'W', 'WNW', 'NW', 'NNW'
         ];
         
-        $index = round($degrees / 22.5) % 16;
+        $index = (int)round($degrees / 22.5) % 16;
         return $directions[$index];
     }
     

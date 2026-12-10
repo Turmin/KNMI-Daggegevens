@@ -614,8 +614,10 @@ class CronScheduleService {
             (int)$date->format('w')
         ];
 
+        $minimums = [0, 0, 1, 1, 0];
+
         foreach ($parts as $index => $field) {
-            if (!$this->fieldMatches($field, $values[$index])) {
+            if (!$this->fieldMatches($field, $values[$index], $minimums[$index])) {
                 return false;
             }
         }
@@ -623,14 +625,16 @@ class CronScheduleService {
         return true;
     }
 
-    private function fieldMatches(string $field, int $value): bool {
+    private function fieldMatches(string $field, int $value, int $min = 0): bool {
         foreach (explode(',', $field) as $segment) {
             if ($segment === '*') {
                 return true;
             }
 
+            // Steps count from the field's lowest value, as in cron: */2 in the
+            // day-of-month field is 1, 3, 5, ... and not 2, 4, 6, ...
             if (preg_match('/^\*\/(\d+)$/', $segment, $match)) {
-                if ($value % (int)$match[1] === 0) {
+                if (($value - $min) % (int)$match[1] === 0) {
                     return true;
                 }
                 continue;

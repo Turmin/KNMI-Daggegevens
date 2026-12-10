@@ -21,9 +21,9 @@ class WeatherClimateStats {
             SELECT
                 yyyymmdd AS date,
                 YEAR(yyyymmdd) AS year,
-                tx AS temp_max,
-                rh AS rain_amount,
-                sq AS sun_duration
+                NULLIF(TRIM(tx), '') AS temp_max,
+                NULLIF(TRIM(rh), '') AS rain_amount,
+                NULLIF(TRIM(sq), '') AS sun_duration
             FROM {$this->table}
             WHERE stn = :station
                 AND MONTH(yyyymmdd) = :month

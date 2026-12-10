@@ -1,6 +1,23 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/../lib/ApiRateLimiter.php';
+
+header('X-Frame-Options: SAMEORIGIN');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: same-origin');
+header('Cache-Control: no-store');
+
+$adminHost = strtolower(preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? '')));
+ini_set('session.use_strict_mode', '1');
+session_set_cookie_params([
+    'lifetime' => 0,
+    'path' => '/',
+    // The site forces HTTPS (.htaccess); only a local dev server runs on plain HTTP.
+    'secure' => !in_array($adminHost, ['localhost', '127.0.0.1', '[::1]'], true),
+    'httponly' => true,
+    'samesite' => 'Strict'
+]);
 session_start();
 
 $preferredCredentialsFile = dirname(__DIR__, 2) . '/knmi.admin.credentials.php';
@@ -198,6 +215,14 @@ function adminQueryPresets(): array {
             'label' => 'Add unique index',
             'sql' => 'ALTER TABLE knmi ADD UNIQUE KEY station_date_unique (`stn`(10), `yyyymmdd`)'
         ],
+        'empty_to_null' => [
+            'label' => 'Store empty values as NULL',
+            'sql' => "UPDATE knmi SET\n" . implode(",\n", array_map(static function ($column) {
+                return "  `{$column}` = NULLIF(TRIM(`{$column}`), '')";
+            }, ['ddvec', 'fhvec', 'fg', 'fhx', 'fhxh', 'fhn', 'fhnh', 'fxx', 'fxxh', 'tg', 'tn', 'tnh', 'tx', 'txh', 't10n', 't10nh',
+                'sq', 'sp', 'q', 'dr', 'rh', 'rhx', 'rhxh', 'pg', 'px', 'pxh', 'pn', 'pnh', 'vvn', 'vvnh', 'vvx', 'vvxh',
+                'ng', 'ug', 'ux', 'uxh', 'un', 'unh', 'ev24']))
+        ],
         'records_per_station' => [
             'label' => 'Records per station',
             'sql' => "SELECT stn, COUNT(*) AS records, MIN(yyyymmdd) AS first_date, MAX(yyyymmdd) AS latest_date\nFROM knmi\nGROUP BY stn\nORDER BY stn"
@@ -320,10 +345,21 @@ if (($_POST['action'] ?? '') === 'logout') {
 if (!$setupRequired && ($_POST['action'] ?? '') === 'login') {
     requireValidCsrf();
 
+    // At most 10 login attempts per 15 minutes per client address.
+    $loginLimiter = new ApiRateLimiter(
+        rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'knmi-admin-login',
+        10,
+        900
+    );
+    $loginLimit = $loginLimiter->check(ApiRateLimiter::clientIdentifierFromServer($_SERVER));
+    if (!$loginLimit['allowed']) {
+        redirectAdmin(['type' => 'danger', 'messages' => ['Too many login attempts. Try again in ' . (int)ceil($loginLimit['retry_after'] / 60) . ' minute(s).']]);
+    }
+
     $username = trim($_POST['username'] ?? '');
     $password = (string) ($_POST['password'] ?? '');
 
-    if ($username === $credentials['username'] && password_verify($password, $credentials['password_hash'])) {
+    if (hash_equals((string)$credentials['username'], $username) && password_verify($password, $credentials['password_hash'])) {
         session_regenerate_id(true);
         $_SESSION['admin_logged_in'] = true;
         $_SESSION['admin_user'] = $credentials['username'];

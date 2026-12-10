@@ -137,8 +137,11 @@ class ChartManager {
                     y: {
                         beginAtZero: false,
                         grid: {
-                            color: 'rgba(0, 0, 0, 0.1)',
-                            drawBorder: false
+                            color: 'rgba(0, 0, 0, 0.1)'
+                        },
+                        // Chart.js 4 moved grid.drawBorder to border.display.
+                        border: {
+                            display: false
                         },
                         title: {
                             display: true,
@@ -156,8 +159,11 @@ class ChartManager {
                     },
                     x: {
                         grid: {
-                            color: 'rgba(0, 0, 0, 0.1)',
-                            drawBorder: false
+                            color: 'rgba(0, 0, 0, 0.1)'
+                        },
+                        // Chart.js 4 moved grid.drawBorder to border.display.
+                        border: {
+                            display: false
                         },
                         ticks: {
                             font: {

@@ -7,6 +7,13 @@ on:
       - development
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: false
+
 jobs:
   deploy:
     name: Upload website
@@ -15,7 +22,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Prepare deploy folder
         run: |
@@ -32,6 +39,7 @@ jobs:
             --exclude='*.old' \
             --exclude='*.log' \
             --exclude='*.txt' \
+            --exclude='tests/' \
             --include='*/' \
             --include='*.php' \
             --include='*.html' \

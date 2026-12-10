@@ -68,6 +68,10 @@ require_once __DIR__ . '/../models/WeatherData.php';
 require_once __DIR__ . '/../models/WeatherClimateStats.php';
 
 class WeatherAPI {
+    // One request may cover at most about a year, so a single call cannot
+    // pull the whole archive (over 100 years per station) at once.
+    const MAX_PERIOD_DAYS = 366;
+
     private $weatherData;
     private $climateStats;
     
@@ -218,6 +222,17 @@ class WeatherAPI {
             return;
         }
 
+        if ($startDate > $endDate) {
+            $this->sendError(400, "Start date must be on or before end date");
+            return;
+        }
+
+        $days = (new DateTime($startDate))->diff(new DateTime($endDate))->days + 1;
+        if ($days > self::MAX_PERIOD_DAYS) {
+            $this->sendError(400, "Period too long. Request at most " . self::MAX_PERIOD_DAYS . " days");
+            return;
+        }
+
         $this->ensureDataServices();
         
         $data = $this->weatherData->getDataForPeriod($startDate, $endDate, $station);
@@ -237,10 +252,13 @@ class WeatherAPI {
             return;
         }
         
-        if (!is_numeric($year) || !is_numeric($month) || $month < 1 || $month > 12) {
+        if (!preg_match('/^\d{4}$/', (string)$year) || !preg_match('/^\d{1,2}$/', (string)$month)
+            || (int)$month < 1 || (int)$month > 12) {
             $this->sendError(400, "Invalid year or month");
             return;
         }
+        $year = (int)$year;
+        $month = (int)$month;
 
         $this->ensureDataServices();
         

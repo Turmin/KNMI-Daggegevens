@@ -392,6 +392,7 @@ $supportedStations = KnmiStationCatalog::all();
                             </div>
                             <pre><code>/api/weather/period?start=2024-01-01&amp;end=2024-01-07
 /api/weather/period?start=2024-01-01&amp;end=2024-01-07&amp;station=260</code></pre>
+                            <p class="small text-muted mb-0">A period may span at most 366 days, and <code>start</code> must be on or before <code>end</code>.</p>
                             <p class="mb-0">Returns chart-friendly daily records for a date range.</p>
                         </article>
 

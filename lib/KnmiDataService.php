@@ -389,7 +389,9 @@ class KnmiDataService {
             CURLOPT_CONNECTTIMEOUT => 20,
             CURLOPT_TIMEOUT => 120,
             CURLOPT_SSL_VERIFYPEER => true,
-            CURLOPT_SSL_VERIFYHOST => 2
+            CURLOPT_SSL_VERIFYHOST => 2,
+            CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
+            CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS
         ]);
 
         $contents = curl_exec($curl);
@@ -434,7 +436,9 @@ class KnmiDataService {
                 CURLOPT_CONNECTTIMEOUT => 20,
                 CURLOPT_TIMEOUT => 120,
                 CURLOPT_SSL_VERIFYPEER => true,
-                CURLOPT_SSL_VERIFYHOST => 2
+                CURLOPT_SSL_VERIFYHOST => 2,
+                CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
+                CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS
             ]);
             $contents = curl_exec($curl);
             $statusCode = (int) curl_getinfo($curl, CURLINFO_HTTP_CODE);
@@ -470,18 +474,48 @@ class KnmiDataService {
             return $this->result(false, ['Could not open downloaded ZIP file.']);
         }
 
-        $files = [];
+        // Only the station's text file is written, and always to its own fixed
+        // path. Extracting the whole archive into the web root would let any
+        // other entry (for example a .php file) land next to the site's code.
+        $dataFile = $this->getStationDataFilePath($station);
+        $wanted = basename($dataFile);
+        $entryName = null;
+        $fallbackName = null;
         for ($i = 0; $i < $zip->numFiles; $i++) {
-            $files[] = $zip->getNameIndex($i);
+            $name = (string)$zip->getNameIndex($i);
+            if ($name === '' || substr($name, -1) === '/') {
+                continue;
+            }
+            if (basename($name) === $wanted) {
+                $entryName = $name;
+                break;
+            }
+            if ($fallbackName === null && strtolower(substr($name, -4)) === '.txt') {
+                $fallbackName = $name;
+            }
+        }
+        $entryName = $entryName ?? $fallbackName;
+
+        if ($entryName === null) {
+            $zip->close();
+            return $this->result(false, ['Could not find KNMI text file in downloaded ZIP file.']);
         }
 
-        $zip->extractTo($this->rootDir);
+        $text = $zip->getFromName($entryName);
         $zip->close();
+
+        if ($text === false) {
+            return $this->result(false, ['Could not read KNMI text file from ZIP file.']);
+        }
+
+        if (file_put_contents($dataFile, $text, LOCK_EX) === false) {
+            return $this->result(false, ['Could not write extracted KNMI text file.']);
+        }
 
         return [
             'success' => true,
-            'messages' => ['Extracted ' . $this->stationLabel($station) . ' with ZipArchive: ' . implode(', ', $files)],
-            'files' => [basename($this->getStationDataFilePath($station))]
+            'messages' => ['Extracted ' . $this->stationLabel($station) . ' with ZipArchive: ' . $entryName],
+            'files' => [basename($dataFile)]
         ];
     }
 
@@ -817,6 +851,13 @@ class KnmiDataService {
             return null;
         }
         $parts[1] = substr($date, 0, 4) . '-' . substr($date, 4, 2) . '-' . substr($date, 6, 2);
+
+        // KNMI leaves a field blank when it was not measured: store NULL, not ''.
+        foreach ($parts as $index => $value) {
+            if ($index > 1 && $value === '') {
+                $parts[$index] = null;
+            }
+        }
 
         return array_combine($this->columns, $parts);
     }
