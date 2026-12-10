@@ -389,7 +389,8 @@ html.is-standalone .main-container {
 
 .weather-metric .metric-label,
 .weather-metric > small,
-.weather-metric span:first-child:not(.metric-value) {
+/* Labels only: spans inside a value (e.g. the wind direction) keep the value colour. */
+.weather-metric span:first-child:not(.metric-value, .metric-value *) {
     color: var(--text-main);
     font-size: 0.92rem;
     line-height: 1.25;

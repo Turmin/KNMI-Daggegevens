@@ -1771,7 +1771,7 @@ class WeatherApp {
 
         // Screen readers get the full name ("Zuidoost (135°)") instead of letters
         // like "ZO", which are read as a word; the arrow is decoration only.
-        return `<span class="wind-value"><span aria-hidden="true">${this.escapeHtml(direction)}</span><span class="visually-hidden">${this.escapeHtml(spoken)}</span><span class="wind-indicator${extraClass}" style="transform: rotate(${Number(rotation) || 0}deg);" aria-hidden="true"><i class="bi bi-arrow-up wind-arrow"></i></span></span>`;
+        return `<span class="wind-value" title="${this.escapeHtml(spoken)}"><span aria-hidden="true">${this.escapeHtml(direction)}</span><span class="visually-hidden">${this.escapeHtml(spoken)}</span><span class="wind-indicator${extraClass}" style="transform: rotate(${Number(rotation) || 0}deg);" aria-hidden="true"><i class="bi bi-arrow-up wind-arrow"></i></span></span>`;
     }
 
     spokenWindDirection(abbreviation, degrees) {
