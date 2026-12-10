@@ -1,15 +1,9 @@
 <?php
 require_once __DIR__ . '/../lib/KnmiDataService.php';
 
-/** SQLite that answers the one MySQL-only query the importer uses. */
-final class MysqlShimPdo extends PDO {
-    public function query(string $query, ?int $fetchMode = null, mixed ...$fetchModeArgs): PDOStatement|false {
-        if (preg_match("/^SHOW TABLES LIKE '(\\w+)'$/", $query, $match)) {
-            $query = "SELECT name FROM sqlite_master WHERE type = 'table' AND name = '{$match[1]}'";
-        }
-        return $fetchMode === null ? parent::query($query) : parent::query($query, $fetchMode, ...$fetchModeArgs);
-    }
-}
+// SQLite that answers the one MySQL-only query the importer uses. PDO::query()
+// has a different signature in PHP 7 and 8, so each gets its own file.
+require_once __DIR__ . '/support/' . (PHP_VERSION_ID >= 80000 ? 'MysqlShimPdo80.php' : 'MysqlShimPdo73.php');
 
 function knmiLine(string $date, string $tg = '55'): string {
     // STN,YYYYMMDD,DDVEC,FHVEC,FG,... (41 columns, blanks where not measured)
@@ -117,6 +111,9 @@ test('data service: imports into a database, blanks as NULL, no duplicates', fun
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
         $columns = (new ReflectionProperty(KnmiDataService::class, 'columns'));
+        if (PHP_VERSION_ID < 80100) {
+            $columns->setAccessible(true);
+        }
         $names = $columns->getValue(new KnmiDataService($root));
         $pdo->exec('CREATE TABLE knmi (id INTEGER PRIMARY KEY, ' . implode(', ', array_map(static function ($c) {
             return "`{$c}` VARCHAR(255)";

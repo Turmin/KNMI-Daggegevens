@@ -28,7 +28,17 @@ function same($expected, $actual, string $message = ''): void {
 /** Call a private or protected method. */
 function invoke(object $object, string $method, ...$args) {
     $reflection = new ReflectionMethod($object, $method);
+    if (PHP_VERSION_ID < 80100) {
+        $reflection->setAccessible(true);
+    }
     return $reflection->invoke($object, ...$args);
+}
+
+function mysqlShimRewrite(string $query): string {
+    if (preg_match("/^SHOW TABLES LIKE '(\\w+)'$/", $query, $match)) {
+        return "SELECT name FROM sqlite_master WHERE type = 'table' AND name = '{$match[1]}'";
+    }
+    return $query;
 }
 
 function tempDir(string $prefix): string {

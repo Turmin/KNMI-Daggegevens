@@ -14,8 +14,10 @@ function apiServer(): string {
 
     $env = getenv();
     $env['KNMI_API_RATE_LIMIT_REQUESTS'] = '1000';
+    // "exec" makes proc_terminate() stop PHP itself and not only the shell.
+    $command = 'exec ' . escapeshellarg(PHP_BINARY) . ' -S 127.0.0.1:' . $port . ' -t ' . escapeshellarg(dirname(__DIR__));
     $process = proc_open(
-        [PHP_BINARY, '-S', '127.0.0.1:' . $port, '-t', dirname(__DIR__)],
+        $command,
         [0 => ['pipe', 'r'], 1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']],
         $pipes,
         dirname(__DIR__),

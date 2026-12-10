@@ -73,7 +73,7 @@ test('weather data: chart rows with blanks', function () {
     same(1.2, $chart['temp_min']);
 });
 
-function sqliteKnmi(array $rows): PDO {
+function knmiTestDatabase(array $rows): PDO {
     $pdo = new PDO('sqlite::memory:');
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
@@ -88,7 +88,7 @@ function sqliteKnmi(array $rows): PDO {
 }
 
 test('weather data: monthly stats compare numbers, not text', function () {
-    $pdo = sqliteKnmi([
+    $pdo = knmiTestDatabase([
         // stn, date, tg, tn, tx, rh, sq, fg, pg
         ['260', '2026-03-01', '80', '-25', '95', '12', '30', '40', '10150'],
         ['260', '2026-03-02', '110', '-5', '120', '0', '50', '60', '10100'],

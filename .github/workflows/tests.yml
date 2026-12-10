@@ -21,8 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      # 7.3 is what the production host runs; keep the code working there.
       matrix:
-        php: ['8.2', '8.3', '8.4']
+        php: ['7.3', '8.3', '8.4']
 
     steps:
       - name: Checkout repository
@@ -54,3 +55,32 @@ jobs:
           for file in js/*.js admin/js/*.js sw.js; do
             node --check "$file"
           done
+
+  compatibility:
+    name: PHP 7.3 compatibility scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+          coverage: none
+
+      - name: Install PHPCompatibility
+        run: |
+          mkdir -p "$RUNNER_TEMP/phpcompat" && cd "$RUNNER_TEMP/phpcompat"
+          composer init --no-interaction --name=ci/phpcompat > /dev/null
+          # 9.x predates PHP 8 and does not flag str_contains(), mixed, etc.
+          composer require --no-interaction --quiet --dev phpcompatibility/php-compatibility:10.0.0-alpha3
+          vendor/bin/phpcs --config-set installed_paths \
+            "$(ls -d "$PWD"/vendor/phpcompatibility/php-compatibility "$PWD"/vendor/phpcsstandards/* | paste -sd, -)"
+
+      - name: Scan for code that needs a newer PHP than the host runs
+        run: |
+          "$RUNNER_TEMP/phpcompat/vendor/bin/phpcs" -p --standard=PHPCompatibility \
+            --runtime-set testVersion 7.3 --extensions=php \
+            --ignore=vendor/,tests/support/MysqlShimPdo80.php .
