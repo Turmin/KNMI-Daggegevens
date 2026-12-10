@@ -38,7 +38,12 @@ jobs:
 
       - name: Lint PHP files
         run: |
-          find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l > /dev/null
+          # The PHP 8 test helper is only loaded on PHP 8 and does not parse on 7.x.
+          skip=()
+          if php -r 'exit(PHP_VERSION_ID < 80000 ? 0 : 1);'; then
+            skip=(-not -name 'MysqlShimPdo80.php')
+          fi
+          find . -name '*.php' -not -path './vendor/*' "${skip[@]}" -print0 | xargs -0 -n1 php -l > /dev/null
 
       - name: Run tests
         run: php tests/run.php
@@ -74,6 +79,8 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/phpcompat" && cd "$RUNNER_TEMP/phpcompat"
           composer init --no-interaction --name=ci/phpcompat > /dev/null
+          # installed_paths is set below, so the installer plugin is not needed.
+          composer config allow-plugins.dealerdirect/phpcodesniffer-composer-installer false
           # 9.x predates PHP 8 and does not flag str_contains(), mixed, etc.
           composer require --no-interaction --quiet --dev phpcompatibility/php-compatibility:10.0.0-alpha3
           vendor/bin/phpcs --config-set installed_paths \
