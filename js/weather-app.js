@@ -1167,9 +1167,9 @@ class WeatherApp {
         const radiationDiff = this.calculateDifference(data.sunshine.radiation, primaryData.radiation);
 
         return `
-            <h5 class="text-danger mb-3">
+            <h2 class="h5 text-danger mb-3">
                 <i class="bi bi-thermometer-half me-2"></i>${this.t('temperature')}
-            </h5>
+            </h2>
             <div class="row g-3 mb-4">
                 <div class="col-md-4">
                     <div class="weather-metric comparison-metric">
@@ -1198,9 +1198,9 @@ class WeatherApp {
                 </div>
             </div>
 
-            <h5 class="text-danger mb-3">
+            <h2 class="h5 text-danger mb-3">
                 <i class="bi bi-wind me-2"></i>${this.t('wind')}
-            </h5>
+            </h2>
             <div class="row g-3 mb-4">
                 <div class="col-md-6">
                     <div class="weather-metric comparison-metric">
@@ -1242,9 +1242,9 @@ class WeatherApp {
 
             <div class="row g-3">
                 <div class="col-md-6">
-                    <h6 class="text-danger mb-2">
+                    <h3 class="h6 text-danger mb-2">
                         <i class="bi bi-droplet me-2"></i>${this.t('precipitation')}
-                    </h6>
+                    </h3>
                     <div class="weather-metric comparison-metric mb-2">
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="metric-label">${this.t('amount')}</span>
@@ -1260,9 +1260,9 @@ class WeatherApp {
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <h6 class="text-danger mb-2">
+                    <h3 class="h6 text-danger mb-2">
                         <i class="bi bi-brightness-high me-2"></i>${this.t('sun')}
-                    </h6>
+                    </h3>
                     <div class="weather-metric comparison-metric mb-2">
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="metric-label">${this.t('duration')}</span>
@@ -1288,9 +1288,9 @@ class WeatherApp {
 
             <div class="row g-3 mt-1">
                 <div class="col-md-6">
-                    <h6 class="text-danger mb-2">
+                    <h3 class="h6 text-danger mb-2">
                         <i class="bi bi-speedometer2 me-2"></i>${this.t('pressure')}
-                    </h6>
+                    </h3>
                     <div class="weather-metric comparison-metric mb-2">
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="metric-label">${this.t('average')}</span>
@@ -1302,9 +1302,9 @@ class WeatherApp {
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <h6 class="text-danger mb-2">
+                    <h3 class="h6 text-danger mb-2">
                         <i class="bi bi-moisture me-2"></i>${this.t('humidity')}
-                    </h6>
+                    </h3>
                     <div class="weather-metric comparison-metric mb-2">
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="metric-label">${this.t('average')}</span>
@@ -1767,7 +1767,30 @@ class WeatherApp {
         const rotation = wind?.direction_degrees || 0;
         const extraClass = indicatorClass ? ` ${indicatorClass}` : '';
 
-        return `<span class="wind-value">${direction}<span class="wind-indicator${extraClass}" style="transform: rotate(${rotation}deg);"><i class="bi bi-arrow-up wind-arrow"></i></span></span>`;
+        const spoken = this.spokenWindDirection(direction, wind?.direction_degrees);
+
+        // Screen readers get the full name ("Zuidoost (135°)") instead of letters
+        // like "ZO", which are read as a word; the arrow is decoration only.
+        return `<span class="wind-value"><span aria-hidden="true">${this.escapeHtml(direction)}</span><span class="visually-hidden">${this.escapeHtml(spoken)}</span><span class="wind-indicator${extraClass}" style="transform: rotate(${Number(rotation) || 0}deg);" aria-hidden="true"><i class="bi bi-arrow-up wind-arrow"></i></span></span>`;
+    }
+
+    spokenWindDirection(abbreviation, degrees) {
+        const twoLetter = { N: 'north', O: 'east', Z: 'south', W: 'west', NO: 'northeast', ZO: 'southeast', ZW: 'southwest', NW: 'northwest' };
+        const word = key => this.t(twoLetter[key]);
+
+        let name;
+        if (twoLetter[abbreviation]) {
+            name = word(abbreviation);
+        } else if (/^[NOZW]{3}$/.test(abbreviation) && twoLetter[abbreviation.slice(1)]) {
+            name = `${word(abbreviation[0])}-${word(abbreviation.slice(1)).toLowerCase()}`;
+        } else {
+            return abbreviation === '--' ? this.t('windDirectionUnknown') : abbreviation;
+        }
+
+        const numericDegrees = Number(degrees);
+        return Number.isFinite(numericDegrees) && numericDegrees > 0 && numericDegrees <= 360
+            ? `${name} (${numericDegrees}°)`
+            : name;
     }
 
     formatBeaufort(beaufort) {

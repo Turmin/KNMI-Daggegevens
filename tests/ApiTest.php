@@ -1,6 +1,6 @@
 <?php
-// Runs api/weather.php on PHP's built-in server. No database is configured, so
-// requests that pass validation end in "Database connection failed" (500).
+// Runs api/weather.php on PHP's built-in server. Requests that pass validation
+// go on to the database: 200 with one configured, 500 without (as in CI).
 
 function apiServer(): string {
     static $base = null;
@@ -44,6 +44,11 @@ function api(string $path, string $method = 'GET'): array {
     return ['status' => (int)$match[1], 'json' => json_decode((string)$body, true), 'headers' => $http_response_header];
 }
 
+function checkPassesValidation(array $response, string $message): void {
+    check(in_array($response['status'], [200, 404, 500], true),
+        $message . ': expected to pass validation, got ' . $response['status'] . ' ' . apiError($response));
+}
+
 function apiError(array $response): string {
     return (string)($response['json']['error']['message'] ?? '');
 }
@@ -68,7 +73,7 @@ test('api: day validation', function () {
     same(400, api('/day?date=2026-02-30')['status']);
     same(400, api('/day?date=2026-03-04&station=abc')['status']);
     same(400, api('/day?date=2026-03-04&station=1')['status']);
-    same(500, api('/day?date=2026-03-04')['status'], 'valid request reaches the database');
+    checkPassesValidation(api('/day?date=2026-03-04'), 'valid request reaches the database');
 });
 
 test('api: period must be ordered and at most 366 days', function () {
@@ -81,8 +86,8 @@ test('api: period must be ordered and at most 366 days', function () {
     check(stripos(apiError($tooLong), '366') !== false, apiError($tooLong));
 
     same(400, api('/period?start=2025-01-01&end=2026-01-02')['status'], '367 days');
-    same(500, api('/period?start=2025-01-01&end=2026-01-01')['status'], '366 days is allowed');
-    same(500, api('/period?start=2026-03-04&end=2026-03-04')['status'], 'single day is allowed');
+    checkPassesValidation(api('/period?start=2025-01-01&end=2026-01-01'), '366 days is allowed');
+    checkPassesValidation(api('/period?start=2026-03-04&end=2026-03-04'), 'single day is allowed');
 });
 
 test('api: stats needs a whole year and month', function () {
@@ -92,5 +97,5 @@ test('api: stats needs a whole year and month', function () {
     same(400, api('/stats?year=2026.5&month=3')['status']);
     same(400, api('/stats?year=1e3&month=3')['status']);
     same(400, api('/stats?year=2026&month=3.5')['status']);
-    same(500, api('/stats?year=2026&month=3')['status'], 'valid request reaches the database');
+    checkPassesValidation(api('/stats?year=2026&month=3'), 'valid request reaches the database');
 });

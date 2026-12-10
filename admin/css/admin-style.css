@@ -20,7 +20,7 @@ body {
 }
 
 .admin-header {
-    background: linear-gradient(135deg, #0a66c2 0%, #0f9488 100%);
+    background: linear-gradient(135deg, #0a66c2 0%, #0b7d73 100%);
     color: #fff;
     padding: 1.25rem;
 }
@@ -166,4 +166,43 @@ pre {
 .admin-toast-hiding {
     opacity: 0;
     transform: translateY(-8px);
+}
+
+
+/* Accessibility: WCAG 2.2 AA contrast on the light admin background.
+   Bootstrap's defaults (#0d6efd, #198754, #dc3545, #d63384) reach only
+   about 4.3:1 here. */
+:root {
+    --bs-link-color: #0a58ca;
+    --bs-link-color-rgb: 10, 88, 202;
+    --bs-link-hover-color: #084298;
+    --bs-link-hover-color-rgb: 8, 66, 152;
+    --bs-code-color: #ab296a;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #0a58ca;
+    --bs-btn-border-color: #0a58ca;
+    --bs-btn-hover-bg: #0a58ca;
+    --bs-btn-hover-border-color: #0a58ca;
+    --bs-btn-active-bg: #0a58ca;
+    --bs-btn-active-border-color: #0a58ca;
+}
+
+.btn-outline-success {
+    --bs-btn-color: #146c43;
+    --bs-btn-border-color: #146c43;
+    --bs-btn-hover-bg: #146c43;
+    --bs-btn-hover-border-color: #146c43;
+    --bs-btn-active-bg: #146c43;
+    --bs-btn-active-border-color: #146c43;
+}
+
+.btn-outline-danger {
+    --bs-btn-color: #b02a37;
+    --bs-btn-border-color: #b02a37;
+    --bs-btn-hover-bg: #b02a37;
+    --bs-btn-hover-border-color: #b02a37;
+    --bs-btn-active-bg: #b02a37;
+    --bs-btn-active-border-color: #b02a37;
 }

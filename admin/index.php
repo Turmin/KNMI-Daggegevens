@@ -515,7 +515,7 @@ $activity = array_reverse($_SESSION['admin_activity'] ?? []);
             </div>
         </div>
     <?php endif; ?>
-    <div class="container admin-container">
+    <main class="container admin-container">
         <?php if ($setupRequired): ?>
             <div class="login-shell">
                 <div class="admin-card">
@@ -688,11 +688,11 @@ $activity = array_reverse($_SESSION['admin_activity'] ?? []);
                             <h2 class="h5 mb-3"><i class="bi bi-check2-circle text-success me-2"></i>System status</h2>
                             <div class="d-grid gap-2">
                                 <div class="status-row d-flex justify-content-between"><span>Database connection</span><span class="badge bg-<?php echo $db ? 'success' : 'danger'; ?>"><?php echo $db ? 'Online' : 'Offline'; ?></span></div>
-                                <div class="status-row d-flex justify-content-between"><span>Table knmi</span><span class="badge bg-<?php echo ($stats['table_exists'] ?? false) ? 'success' : 'warning'; ?>"><?php echo ($stats['table_exists'] ?? false) ? 'Present' : 'Missing'; ?></span></div>
-                                <div class="status-row d-flex justify-content-between"><span>KNMI files</span><span class="badge bg-<?php echo ($stats['file']['exists'] ?? false) ? 'success' : 'warning'; ?>"><?php echo h(dataFileCountLabel($stats['file'] ?? [])); ?></span></div>
+                                <div class="status-row d-flex justify-content-between"><span>Table knmi</span><span class="badge text-bg-<?php echo ($stats['table_exists'] ?? false) ? 'success' : 'warning'; ?>"><?php echo ($stats['table_exists'] ?? false) ? 'Present' : 'Missing'; ?></span></div>
+                                <div class="status-row d-flex justify-content-between"><span>KNMI files</span><span class="badge text-bg-<?php echo ($stats['file']['exists'] ?? false) ? 'success' : 'warning'; ?>"><?php echo h(dataFileCountLabel($stats['file'] ?? [])); ?></span></div>
                                 <div class="status-row d-flex justify-content-between"><span>ZIP extraction</span><span class="badge bg-<?php echo ($stats['zip_available'] ?? false) ? 'success' : 'danger'; ?>"><?php echo h($stats['zip_support'] ?? 'Unavailable'); ?></span></div>
                                 <div class="status-row d-flex justify-content-between"><span>Login security</span><span class="badge bg-success">Active</span></div>
-                                <div class="status-row d-flex justify-content-between"><span>Admin credentials</span><span class="badge bg-<?php echo $credentialsOutsideWebRoot ? 'success' : 'warning'; ?>"><?php echo $credentialsOutsideWebRoot ? 'Outside webroot' : 'Legacy location'; ?></span></div>
+                                <div class="status-row d-flex justify-content-between"><span>Admin credentials</span><span class="badge text-bg-<?php echo $credentialsOutsideWebRoot ? 'success' : 'warning'; ?>"><?php echo $credentialsOutsideWebRoot ? 'Outside webroot' : 'Legacy location'; ?></span></div>
                             </div>
                             <div class="small text-muted mt-3">
                                 Files: <?php echo h(dataFileCountLabel($stats['file'] ?? [])); ?>,
@@ -717,7 +717,7 @@ $activity = array_reverse($_SESSION['admin_activity'] ?? []);
                         <div class="text-lg-end small">
                             <div>
                                 Token file:
-                                <span class="badge bg-<?php echo $cronTokenConfigured ? 'success' : 'warning'; ?>">
+                                <span class="badge text-bg-<?php echo $cronTokenConfigured ? 'success' : 'warning'; ?>">
                                     <?php echo $cronTokenConfigured ? 'Configured' : 'Missing'; ?>
                                 </span>
                             </div>
@@ -800,8 +800,8 @@ $activity = array_reverse($_SESSION['admin_activity'] ?? []);
                                     <div class="col-lg-2">
                                         <label class="form-label d-inline-flex align-items-center gap-1" for="cron_schedule_<?php echo h($job['id']); ?>">
                                             Schedule
-                                            <span class="cron-help-icon" tabindex="0" title="<?php echo h($jobScheduleDescription); ?>" aria-label="Schedule: <?php echo h($jobScheduleDescription); ?>">
-                                                <i class="bi bi-info-circle"></i>
+                                            <span class="cron-help-icon" tabindex="0" role="img" title="<?php echo h($jobScheduleDescription); ?>" aria-label="Schedule: <?php echo h($jobScheduleDescription); ?>">
+                                                <i class="bi bi-info-circle" aria-hidden="true"></i>
                                             </span>
                                         </label>
                                         <input class="form-control" id="cron_schedule_<?php echo h($job['id']); ?>" name="schedule" value="<?php echo h($job['schedule']); ?>" required>
@@ -847,7 +847,7 @@ $activity = array_reverse($_SESSION['admin_activity'] ?? []);
                             <h2 class="h5 mb-3"><i class="bi bi-search text-primary me-2"></i>Day/API check</h2>
                             <form class="row g-2 mb-3" method="get">
                                 <div class="col-md-5">
-                                    <input class="form-control" type="date" name="api_date" value="<?php echo h($_GET['api_date'] ?? ($stats['latest_date'] ?? '')); ?>">
+                                    <input class="form-control" type="date" name="api_date" aria-label="Date" value="<?php echo h($_GET['api_date'] ?? ($stats['latest_date'] ?? '')); ?>">
                                 </div>
                                 <div class="col-md-5">
                                     <select class="form-select" name="api_station" aria-label="Station for API check">
@@ -911,7 +911,7 @@ $activity = array_reverse($_SESSION['admin_activity'] ?? []);
                         </div>
                         <div class="small text-lg-end">
                             Environment:
-                            <span class="badge bg-<?php echo $queryWritesAllowed ? 'success' : 'warning text-dark'; ?>"><?php echo h(appEnvironment()); ?></span>
+                            <span class="badge text-bg-<?php echo $queryWritesAllowed ? 'success' : 'warning'; ?>"><?php echo h(appEnvironment()); ?></span>
                             <?php if (!$queryWritesAllowed): ?>
                                 <div class="text-muted mt-1">Read-only here: writes are disabled outside production.</div>
                             <?php endif; ?>
@@ -964,7 +964,7 @@ $activity = array_reverse($_SESSION['admin_activity'] ?? []);
                 </div>
             </div>
         <?php endif; ?>
-    </div>
+    </main>
     <script src="js/cron-schedule.js?v=<?php echo (int)filemtime(__DIR__ . '/js/cron-schedule.js'); ?>"></script>
     <script src="js/admin-toast.js?v=<?php echo (int)filemtime(__DIR__ . '/js/admin-toast.js'); ?>"></script>
     <script src="js/query-presets.js?v=<?php echo (int)filemtime(__DIR__ . '/js/query-presets.js'); ?>"></script>

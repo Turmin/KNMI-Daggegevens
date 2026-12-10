@@ -305,7 +305,7 @@ $manifestHref = appAssetPath('manifest.json');
             <div class="col-12">
                 <div class="weather-card">
                     <div class="card-header">
-                        <h4 class="mb-0"><i class="bi bi-bar-chart-line me-2"></i><span data-i18n="overview">Overzicht</span></h4>
+                        <h2 class="h4 mb-0"><i class="bi bi-bar-chart-line me-2"></i><span data-i18n="overview">Overzicht</span></h2>
                     </div>
                     <div class="card-body">
                         <div class="row g-3 metric-card-grid">
@@ -422,9 +422,9 @@ $manifestHref = appAssetPath('manifest.json');
                 <div class="weather-card">
                     <div class="card-header">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-                            <h4 class="mb-0">
+                            <h2 class="h4 mb-0">
                                 <i class="bi bi-graph-up me-2"></i><span data-i18n="yearlyChart">Jaarstatistieken per jaar</span>
-                            </h4>
+                            </h2>
                             <div class="d-flex flex-wrap gap-2 justify-content-md-end">
                                 <div class="btn-group btn-group-sm yearly-chart-actions" role="group" data-i18n-aria-label="metricType" aria-label="Statistiek">
                                     <button type="button" class="btn btn-outline-light active" data-metric-type="temperature" data-i18n-title="temperature" data-i18n-aria-label="temperature" title="Temperatuur" aria-label="Temperatuur" aria-pressed="true">
@@ -465,7 +465,7 @@ $manifestHref = appAssetPath('manifest.json');
             <div class="col-12">
                 <div class="weather-card">
                     <div class="card-header">
-                        <h4 class="mb-0"><i class="bi bi-table me-2"></i><span data-i18n="yearlyTotals">Jaarlijkse statistieken</span></h4>
+                        <h2 class="h4 mb-0"><i class="bi bi-table me-2"></i><span data-i18n="yearlyTotals">Jaarlijkse statistieken</span></h2>
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">

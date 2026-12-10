@@ -316,7 +316,7 @@ $supportedStations = KnmiStationCatalog::all();
                 <section class="doc-section" id="basics">
                     <h2><i class="bi bi-info-circle"></i> Basics</h2>
                     <p>Base URL:</p>
-                    <pre><code>/api/weather</code></pre>
+                    <pre tabindex="0"><code>/api/weather</code></pre>
                     <h3>Common query parameters</h3>
                     <div class="table-responsive">
                         <table class="table table-sm">
@@ -371,7 +371,7 @@ $supportedStations = KnmiStationCatalog::all();
                                 <span class="method">GET</span>
                                 <strong>List supported stations</strong>
                             </div>
-                            <pre><code>/api/weather/stations</code></pre>
+                            <pre tabindex="0"><code>/api/weather/stations</code></pre>
                             <p class="mb-0">Returns the supported KNMI stations and the default station.</p>
                         </article>
 
@@ -380,7 +380,7 @@ $supportedStations = KnmiStationCatalog::all();
                                 <span class="method">GET</span>
                                 <strong>Get one day</strong>
                             </div>
-                            <pre><code>/api/weather/day?date=2024-01-15
+                            <pre tabindex="0"><code>/api/weather/day?date=2024-01-15
 /api/weather/day?date=2024-01-15&amp;station=260</code></pre>
                             <p class="mb-0">Returns a full daily record with temperature, wind, precipitation, sunshine, pressure, visibility, humidity, cloud cover, and evaporation.</p>
                         </article>
@@ -390,7 +390,7 @@ $supportedStations = KnmiStationCatalog::all();
                                 <span class="method">GET</span>
                                 <strong>Get a period</strong>
                             </div>
-                            <pre><code>/api/weather/period?start=2024-01-01&amp;end=2024-01-07
+                            <pre tabindex="0"><code>/api/weather/period?start=2024-01-01&amp;end=2024-01-07
 /api/weather/period?start=2024-01-01&amp;end=2024-01-07&amp;station=260</code></pre>
                             <p class="small text-muted mb-0">A period may span at most 366 days, and <code>start</code> must be on or before <code>end</code>.</p>
                             <p class="mb-0">Returns chart-friendly daily records for a date range.</p>
@@ -401,7 +401,7 @@ $supportedStations = KnmiStationCatalog::all();
                                 <span class="method">GET</span>
                                 <strong>Get monthly statistics</strong>
                             </div>
-                            <pre><code>/api/weather/stats?year=2024&amp;month=1
+                            <pre tabindex="0"><code>/api/weather/stats?year=2024&amp;month=1
 /api/weather/stats?year=2024&amp;month=1&amp;station=260</code></pre>
                             <p class="mb-0">Returns monthly summaries such as temperature, precipitation, sunshine, wind, and pressure.</p>
                         </article>
@@ -411,7 +411,7 @@ $supportedStations = KnmiStationCatalog::all();
                                 <span class="method">GET</span>
                                 <strong>Get available date range</strong>
                             </div>
-                            <pre><code>/api/weather/range
+                            <pre tabindex="0"><code>/api/weather/range
 /api/weather/range?station=260</code></pre>
                             <p class="mb-0">Returns the first and last available date.</p>
                         </article>
@@ -421,7 +421,7 @@ $supportedStations = KnmiStationCatalog::all();
                                 <span class="method">GET</span>
                                 <strong>Get calendar-day climate stats</strong>
                             </div>
-                            <pre><code>/api/weather/calendar-day?date=2024-06-02
+                            <pre tabindex="0"><code>/api/weather/calendar-day?date=2024-06-02
 /api/weather/climate-day?date=2024-06-02</code></pre>
                             <p class="mb-0">Returns a historical comparison for the same calendar day. <code>climate-day</code> is an alias.</p>
                         </article>
@@ -431,13 +431,13 @@ $supportedStations = KnmiStationCatalog::all();
                 <section class="doc-section" id="responses">
                     <h2><i class="bi bi-filetype-json"></i> Responses</h2>
                     <h3>Success</h3>
-                    <pre><code>{
+                    <pre tabindex="0"><code>{
   "success": true,
   "data": {},
   "timestamp": "2026-06-02T10:00:00+02:00"
 }</code></pre>
                     <h3>Error</h3>
-                    <pre><code>{
+                    <pre tabindex="0"><code>{
   "success": false,
   "error": {
     "code": 400,

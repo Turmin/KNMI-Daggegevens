@@ -3,10 +3,10 @@
     --primary-blue: #0a66c2;
     --light-blue: #eef7ff;
     --dark-blue: #084f94;
-    --accent-teal: #0f9488;
+    --accent-teal: #0b7d73;
     --success-green: #1f7a35;
     --warning-orange: #f2c94c;
-    --danger-red: #e55353;
+    --danger-red: #c62828;
     --page-bg-color: #eef7ff;
     --page-bg: linear-gradient(135deg, #eef7ff 0%, #f7fbf8 52%, #e9f5f2 100%);
     --surface: rgba(255, 255, 255, 0.96);
@@ -19,7 +19,7 @@
     --border-soft: rgba(20, 52, 85, 0.12);
     --shadow-soft: 0 8px 26px rgba(17, 40, 68, 0.12);
     --shadow-hover: 0 14px 34px rgba(17, 40, 68, 0.16);
-    --gradient-secondary: linear-gradient(135deg, #0a66c2 0%, #0f9488 100%);
+    --gradient-secondary: linear-gradient(135deg, #0a66c2 0%, #0b7d73 100%);
 }
 
 :root[data-theme="dark"] {
@@ -1659,6 +1659,7 @@ a:focus-visible,
     text-align: center;
 }
 
+.chart-header-actions h2,
 .chart-header-actions h4 {
     flex: 1 1 auto;
     min-width: 0;
@@ -1711,6 +1712,7 @@ a:focus-visible,
 }
 
 @media (max-width: 420px) {
+    .chart-header-actions h2,
     .chart-header-actions h4 {
         font-size: 1.05rem;
     }
@@ -1730,4 +1732,97 @@ a:focus-visible,
     .yearly-chart-container {
         height: 360px;
     }
+}
+
+
+/* ------------------------------------------------------------------
+   Accessibility: WCAG 2.2 AA contrast (4.5:1 for text, 3:1 for large
+   text and UI parts). Checked with axe-core and a gradient-aware scan.
+   ------------------------------------------------------------------ */
+
+/* Outline buttons follow the theme colour instead of Bootstrap's #0d6efd,
+   which is dark blue on the dark background (3.4:1). */
+.btn-outline-primary {
+    --bs-btn-color: var(--primary-blue);
+    --bs-btn-border-color: var(--primary-blue);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--primary-blue);
+    --bs-btn-hover-border-color: var(--primary-blue);
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--primary-blue);
+    --bs-btn-active-border-color: var(--primary-blue);
+    --bs-btn-focus-shadow-rgb: 10, 102, 194;
+}
+
+/* In the dark theme the primary colour is light blue: put dark text on it. */
+:root[data-theme="dark"] .btn-outline-primary {
+    --bs-btn-hover-color: #0b1a2a;
+    --bs-btn-active-color: #0b1a2a;
+    --bs-btn-focus-shadow-rgb: 107, 182, 255;
+}
+
+:root[data-theme="dark"] .insight-link.active,
+:root[data-theme="dark"] .insight-link.active:hover,
+:root[data-theme="dark"] .chart-controls .btn.active {
+    color: #0b1a2a;
+}
+
+:root[data-theme="dark"] .chart-controls .btn-outline-secondary {
+    --bs-btn-color: var(--text-muted);
+    --bs-btn-border-color: rgba(200, 213, 224, 0.5);
+    --bs-btn-hover-color: #0b1a2a;
+    --bs-btn-hover-bg: var(--text-muted);
+    --bs-btn-hover-border-color: var(--text-muted);
+}
+
+/* White title text on the comparison header needs darker red/orange. */
+.comparison-header {
+    background: linear-gradient(135deg, #b3261e 0%, #9a4a00 100%);
+}
+
+/* Links inside running text must not rely on colour alone. */
+footer a[href],
+footer .btn.footer-link-button {
+    /* !important plus an extra selector part: the links also carry
+       Bootstrap's .text-decoration-none, which is !important too. */
+    text-decoration: underline !important;
+    text-underline-offset: 0.15em;
+}
+
+/* Keyboard focus must stay visible on every theme. */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+.btn-check:focus-visible + .btn,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid var(--primary-blue);
+    outline-offset: 2px;
+}
+
+.card-header a:focus-visible,
+.card-header button:focus-visible,
+.card-header .btn-check:focus-visible + .btn {
+    outline-color: #ffffff;
+}
+
+:root[data-theme="dark"] .table-sm kbd {
+    color: #0b1a2a;
+}
+
+/* Filled primary buttons (error page) use the theme colour as well. */
+.btn-primary {
+    --bs-btn-bg: var(--primary-blue);
+    --bs-btn-border-color: var(--primary-blue);
+    --bs-btn-hover-bg: var(--dark-blue);
+    --bs-btn-hover-border-color: var(--dark-blue);
+    --bs-btn-active-bg: var(--dark-blue);
+    --bs-btn-active-border-color: var(--dark-blue);
+}
+
+:root[data-theme="dark"] .btn-primary {
+    --bs-btn-color: #0b1a2a;
+    --bs-btn-hover-color: #0b1a2a;
+    --bs-btn-active-color: #0b1a2a;
 }

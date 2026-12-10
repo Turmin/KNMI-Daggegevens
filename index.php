@@ -522,9 +522,9 @@ if ($initialWeatherJson === false) {
                     </div>
                     <div class="card-body p-4">
                         <!-- Temperature Section -->
-                        <h5 class="text-primary mb-3">
+                        <h2 class="h5 text-primary mb-3">
                             <i class="bi bi-thermometer-half me-2"></i><span data-i18n="temperature">Temperatuur</span>
-                        </h5>
+                        </h2>
                         <div class="row g-3 mb-4">
                             <div class="col-md-4">
                                 <div class="weather-metric">
@@ -559,9 +559,9 @@ if ($initialWeatherJson === false) {
                         </div>
 
                         <!-- Wind Section -->
-                        <h5 class="text-primary mb-3">
+                        <h2 class="h5 text-primary mb-3">
                             <i class="bi bi-wind me-2"></i><span data-i18n="wind">Wind</span>
-                        </h5>
+                        </h2>
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
                                 <div class="weather-metric">
@@ -612,9 +612,9 @@ if ($initialWeatherJson === false) {
                         <!-- Precipitation & Sun Section -->
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
-                                <h6 class="text-primary mb-2">
+                                <h3 class="h6 text-primary mb-2">
                                     <i class="bi bi-droplet me-2"></i><span data-i18n="precipitation">Neerslag</span>
-                                </h6>
+                                </h3>
                                 <div class="weather-metric mb-2">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <span class="metric-label" data-i18n="amount">Hoeveelheid</span>
@@ -633,9 +633,9 @@ if ($initialWeatherJson === false) {
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <h6 class="text-primary mb-2">
+                                <h3 class="h6 text-primary mb-2">
                                     <i class="bi bi-brightness-high me-2"></i><span data-i18n="sun">Zon</span>
-                                </h6>
+                                </h3>
                                 <div class="weather-metric mb-2">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <span class="metric-label" data-i18n="duration">Duur</span>
@@ -666,9 +666,9 @@ if ($initialWeatherJson === false) {
                         <!-- Additional Metrics -->
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <h6 class="text-primary mb-2">
+                                <h3 class="h6 text-primary mb-2">
                                     <i class="bi bi-speedometer2 me-2"></i><span data-i18n="pressure">Luchtdruk</span>
-                                </h6>
+                                </h3>
                                 <div class="weather-metric mb-2">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <span class="metric-label" data-i18n="average">Gemiddeld</span>
@@ -691,9 +691,9 @@ if ($initialWeatherJson === false) {
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <h6 class="text-primary mb-2">
+                                <h3 class="h6 text-primary mb-2">
                                     <i class="bi bi-moisture me-2"></i><span data-i18n="humidity">Luchtvochtigheid</span>
-                                </h6>
+                                </h3>
                                 <div class="weather-metric mb-2">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <span class="metric-label" data-i18n="average">Gemiddeld</span>
@@ -724,10 +724,10 @@ if ($initialWeatherJson === false) {
             <div class="col-lg-6 mb-4" id="comparisonCard" style="display: none;">
                 <div class="weather-card fade-in comparison-card">
                     <div class="card-header comparison-header">
-                        <h3 class="mb-0" id="comparisonDayTitle">
+                        <h2 class="h3 mb-0" id="comparisonDayTitle">
                             <i class="bi bi-calendar-x me-2"></i>
                             <span class="loading-placeholder" data-i18n="comparisonDateLoading">Vergelijkingsdatum wordt geladen...</span>
-                        </h3>
+                        </h2>
                         <small id="comparisonStationLabel">Vergelijking - Meetstation: <?php echo h($defaultStationInfo['label']); ?></small>
                     </div>
                     <div class="card-body p-4" id="comparisonContent">
@@ -743,9 +743,9 @@ if ($initialWeatherJson === false) {
                 <div class="weather-card">
                     <div class="card-header">
                         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-                            <h4 class="mb-0" id="calendarStatsTitle">
+                            <h2 class="h4 mb-0" id="calendarStatsTitle">
                                 <i class="bi bi-calendar3-week me-2"></i><span data-i18n="calendarStats">Deze datum door de jaren heen</span>
-                            </h4>
+                            </h2>
                             <small class="text-light" id="calendarStatsSubtitle" data-i18n="loading">Laden...</small>
                         </div>
                     </div>
@@ -764,37 +764,37 @@ if ($initialWeatherJson === false) {
                 <div class="weather-card">
                     <div class="card-header">
                         <div class="d-flex chart-header-actions justify-content-between align-items-center gap-2">
-                            <h4 class="mb-0">
+                            <h2 class="h4 mb-0">
                                 <i class="bi bi-graph-up me-2"></i><span data-i18n="statistics">Statistieken</span>
-                            </h4>
+                            </h2>
                             <div class="btn-group btn-group-sm chart-type-actions" role="group" data-i18n-aria-label="chartType" aria-label="Grafiektype">
                                 <input type="radio" class="btn-check" name="chartType" id="tempChart" autocomplete="off" aria-label="Temperatuur" data-i18n-aria-label="chartTemp" checked>
-                                <label class="btn btn-outline-light" for="tempChart" title="Temperatuurverloop" aria-label="Temperatuur" data-i18n-title="chartTemp" data-i18n-aria-label="chartTemp">
+                                <label class="btn btn-outline-light" for="tempChart" title="Temperatuurverloop" data-i18n-title="chartTemp">
                                     <i class="bi bi-thermometer" aria-hidden="true"></i>
                                 </label>
 
                                 <input type="radio" class="btn-check" name="chartType" id="rainChart" autocomplete="off" aria-label="Neerslag" data-i18n-aria-label="chartRain">
-                                <label class="btn btn-outline-light" for="rainChart" title="Neerslagverloop" aria-label="Neerslag" data-i18n-title="chartRain" data-i18n-aria-label="chartRain">
+                                <label class="btn btn-outline-light" for="rainChart" title="Neerslagverloop" data-i18n-title="chartRain">
                                     <i class="bi bi-droplet" aria-hidden="true"></i>
                                 </label>
 
                                 <input type="radio" class="btn-check" name="chartType" id="windChart" autocomplete="off" aria-label="Wind" data-i18n-aria-label="chartWind">
-                                <label class="btn btn-outline-light" for="windChart" title="Windsnelheidverloop" aria-label="Wind" data-i18n-title="chartWind" data-i18n-aria-label="chartWind">
+                                <label class="btn btn-outline-light" for="windChart" title="Windsnelheidverloop" data-i18n-title="chartWind">
                                     <i class="bi bi-wind" aria-hidden="true"></i>
                                 </label>
 
                                 <input type="radio" class="btn-check" name="chartType" id="sunChart" autocomplete="off" aria-label="Zon" data-i18n-aria-label="chartSun">
-                                <label class="btn btn-outline-light" for="sunChart" title="Zonnesschijnverloop" aria-label="Zon" data-i18n-title="chartSun" data-i18n-aria-label="chartSun">
+                                <label class="btn btn-outline-light" for="sunChart" title="Zonnesschijnverloop" data-i18n-title="chartSun">
                                     <i class="bi bi-sun" aria-hidden="true"></i>
                                 </label>
 
                                 <input type="radio" class="btn-check" name="chartType" id="pressureChart" autocomplete="off" aria-label="Luchtdruk" data-i18n-aria-label="chartPressure">
-                                <label class="btn btn-outline-light" for="pressureChart" title="Luchtdrukverloop" aria-label="Luchtdruk" data-i18n-title="chartPressure" data-i18n-aria-label="chartPressure">
+                                <label class="btn btn-outline-light" for="pressureChart" title="Luchtdrukverloop" data-i18n-title="chartPressure">
                                     <i class="bi bi-speedometer2" aria-hidden="true"></i>
                                 </label>
 
                                 <input type="radio" class="btn-check" name="chartType" id="radiationChart" autocomplete="off" aria-label="Straling" data-i18n-aria-label="chartRadiation">
-                                <label class="btn btn-outline-light" for="radiationChart" title="Globale straling" aria-label="Straling" data-i18n-title="chartRadiation" data-i18n-aria-label="chartRadiation">
+                                <label class="btn btn-outline-light" for="radiationChart" title="Globale straling" data-i18n-title="chartRadiation">
                                     <i class="bi bi-brightness-high" aria-hidden="true"></i>
                                 </label>
                             </div>
@@ -822,9 +822,9 @@ if ($initialWeatherJson === false) {
             <div class="col-12">
                 <div class="weather-card">
                     <div class="card-header">
-                        <h4 class="mb-0" id="monthlyStatsTitle">
+                        <h2 class="h4 mb-0" id="monthlyStatsTitle">
                             <i class="bi bi-calendar-month me-2"></i><span data-i18n="monthlyStats">Maandstatistieken</span>
-                        </h4>
+                        </h2>
                     </div>
                     <div class="card-body">
                         <div class="row g-3 metric-card-grid" id="monthlyStatsContent">
@@ -840,9 +840,9 @@ if ($initialWeatherJson === false) {
             <div class="col-12">
                 <div class="weather-card quick-actions-card">
                     <div class="card-header">
-                        <h4 class="mb-0">
+                        <h2 class="h4 mb-0">
                             <i class="bi bi-lightning me-2"></i><span data-i18n="quickActions">Snelle acties</span>
-                        </h4>
+                        </h2>
                     </div>
                     <div class="card-body">
                         <div class="row g-2 quick-actions-grid">
@@ -917,17 +917,17 @@ if ($initialWeatherJson === false) {
 
     <!-- Modals -->
     <!-- About Modal -->
-    <div class="modal fade" id="aboutModal" tabindex="-1">
+    <div class="modal fade" id="aboutModal" tabindex="-1" aria-labelledby="aboutModalTitle" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" data-i18n="aboutTitle">Over KNMI Daggegevens</h5>
+                    <h2 class="h5 modal-title" id="aboutModalTitle" data-i18n="aboutTitle">Over KNMI Daggegevens</h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten" data-i18n-aria-label="close"></button>
                 </div>
                 <div class="modal-body">
                     <p data-i18n="aboutText">Deze interface toont historische weergegevens van het KNMI (Koninklijk Nederlands Meteorologisch Instituut) voor meetstation De Bilt.</p>
                     
-                    <h6 data-i18n="features">Functies:</h6>
+                    <h3 class="h6" data-i18n="features">Functies:</h3>
                     <ul class="list-unstyled">
                         <li><i class="bi bi-check-circle text-success me-2"></i><span data-i18n="featureResponsive">Responsive ontwerp voor alle apparaten</span></li>
                         <li><i class="bi bi-check-circle text-success me-2"></i><span data-i18n="featureCompare">Vergelijk twee datums naast elkaar</span></li>
@@ -945,15 +945,15 @@ if ($initialWeatherJson === false) {
     </div>
 
     <!-- Help Modal -->
-    <div class="modal fade" id="helpModal" tabindex="-1">
+    <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalTitle" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" data-i18n="helpTitle">Help & Sneltoetsen</h5>
+                    <h2 class="h5 modal-title" id="helpModalTitle" data-i18n="helpTitle">Help & Sneltoetsen</h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sluiten" data-i18n-aria-label="close"></button>
                 </div>
                 <div class="modal-body">
-                    <h6 data-i18n="shortcuts">Sneltoetsen:</h6>
+                    <h3 class="h6" data-i18n="shortcuts">Sneltoetsen:</h3>
                     <div class="table-responsive">
                         <table class="table table-sm">
                             <tr><td><kbd>Ctrl</kbd> + <kbd>←</kbd></td><td data-i18n="shortcutPrev">Vorige dag</td></tr>
@@ -963,13 +963,13 @@ if ($initialWeatherJson === false) {
                         </table>
                     </div>
                     
-                    <h6 data-i18n="navigation">Navigatie:</h6>
+                    <h3 class="h6" data-i18n="navigation">Navigatie:</h3>
                     <ul class="list-unstyled">
                         <li><i class="bi bi-phone me-2"></i><span data-i18n="mobileSwipe">Mobiel: veeg links/rechts voor vorige/volgende dag</span></li>
                         <li><i class="bi bi-mouse me-2"></i><span data-i18n="datePickerHelp">Klik op de datumpicker voor een specifieke datum</span></li>
                     </ul>
 
-                    <h6 data-i18n="windDirectionShortcuts">Afkortingen windrichting:</h6>
+                    <h3 class="h6" data-i18n="windDirectionShortcuts">Afkortingen windrichting:</h3>
                     <div class="row">
                         <div class="col-6">
                             <small>
